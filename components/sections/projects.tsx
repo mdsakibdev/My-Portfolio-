@@ -11,7 +11,7 @@ export function Projects() {
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-y border-hairline bg-surface/40 py-24 sm:py-28"
+      className="border-y border-hairline bg-surface/40 py-20 sm:py-24"
     >
       <div className="container-site">
         <SectionHeading
@@ -20,13 +20,13 @@ export function Projects() {
           description="Real, deployed applications — each card links to the live site, the source code, and a detailed case study."
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
             <Reveal key={project.slug} delay={0.09 * index} className="h-full">
-              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-hairline bg-surface transition-colors duration-300 hover:border-accent/50">
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-surface shadow-sm transition duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="relative block aspect-[16/10] overflow-hidden border-b border-hairline"
+                  className="relative block aspect-video overflow-hidden border-b border-hairline"
                   aria-label={`View details of ${project.name}`}
                 >
                   <Image
@@ -38,11 +38,11 @@ export function Projects() {
                   />
                 </Link>
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-5">
                   <p className="text-xs font-semibold tracking-[0.18em] text-accent uppercase">
                     {project.tagline}
                   </p>
-                  <h3 className="mt-2 text-2xl font-bold">
+                  <h3 className="mt-1.5 text-xl font-bold">
                     <Link
                       href={`/projects/${project.slug}`}
                       className="transition-colors hover:text-accent"
@@ -50,28 +50,28 @@ export function Projects() {
                       {project.name}
                     </Link>
                   </h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                  <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-muted">
                     {project.description}
                   </p>
 
                   {/* Technology chips (verified from each repository) */}
-                  <ul className="mt-5 flex flex-wrap gap-2" aria-label={`Technologies used in ${project.name}`}>
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`Technologies used in ${project.name}`}>
                     {project.technologies.slice(0, 4).map((tech) => (
                       <li
                         key={tech}
-                        className="rounded-full border border-hairline bg-elevated px-3 py-1 text-xs font-medium text-muted"
+                        className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[11px] font-medium text-muted"
                       >
                         {tech}
                       </li>
                     ))}
                     {project.technologies.length > 4 ? (
-                      <li className="rounded-full border border-hairline bg-elevated px-3 py-1 text-xs font-medium text-muted">
+                      <li className="rounded-full border border-hairline bg-elevated px-2.5 py-0.5 text-[11px] font-medium text-muted">
                         +{project.technologies.length - 4} more
                       </li>
                     ) : null}
                   </ul>
 
-                  <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-hairline pt-5">
+                  <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-hairline pt-4">
                     <a
                       href={project.links.live}
                       target="_blank"
