@@ -175,20 +175,6 @@ export function Hero() {
           </div>
         </Reveal>
       </div>
-
-      {/* Scroll-down hint */}
-      <div className="relative hidden justify-center pb-8 lg:flex">
-        <a
-          href="#about"
-          aria-label="Scroll down to the About section"
-          className="flex flex-col items-center gap-2 text-muted transition-colors hover:text-accent"
-        >
-          <span className="text-[0.65rem] font-semibold tracking-[0.28em] uppercase">Scroll</span>
-          <span className="flex size-9 animate-bounce items-center justify-center rounded-full border border-hairline">
-            <ArrowDown className="size-4" aria-hidden="true" />
-          </span>
-        </a>
-      </div>
     </section>
   );
 }

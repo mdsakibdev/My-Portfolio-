@@ -8,6 +8,7 @@ import { Skills } from "@/components/sections/skills";
 import { TechMarquee } from "@/components/sections/tech-marquee";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { BackToTop } from "@/components/back-to-top";
 
 export default function HomePage() {
   return (
@@ -24,6 +25,7 @@ export default function HomePage() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   );
 }
