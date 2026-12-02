@@ -20,7 +20,7 @@ const practical: PracticalRow[] = [
   {
     Icon: FolderGit2,
     title: "Personal projects",
-    body: "Designed and built complete web applications end-to-end, such as a Bangla news portal, a commodity price tracker, and a catering business website.",
+    body: "Designed and built complete web applications end-to-end, such as a fashion eCommerce store, a role-based repair-service platform, and a creative studio booking platform.",
   },
   {
     Icon: GC,
@@ -45,7 +45,7 @@ export function Education() {
               {/* Timeline marker */}
               <span
                 aria-hidden="true"
-                className="absolute top-0 bottom-0 left-[2.4rem] hidden w-px bg-gradient-to-b from-accent/60 via-hairline to-transparent sm:block"
+                className="absolute top-0 bottom-0 left-[2.4rem] hidden w-px bg-linear-to-b from-accent/60 via-hairline to-transparent sm:block"
               />
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-8">
                 <span
