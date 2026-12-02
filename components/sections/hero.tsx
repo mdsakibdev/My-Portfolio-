@@ -7,13 +7,24 @@ import { personalInfo } from "@/lib/data/personal-info";
 export function Hero() {
   return (
     <section id="home" aria-labelledby="hero-heading" className="relative overflow-hidden">
-      {/* Soft radial lime tint, kept very subtle */}
+      {/* Soft radial lime tints, kept subtle */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60rem 32rem at 78% -10%, rgba(163, 230, 53, 0.07), transparent 60%)",
+            "radial-gradient(60rem 32rem at 78% -10%, rgba(163, 230, 53, 0.09), transparent 60%), radial-gradient(44rem 26rem at 8% 108%, rgba(163, 230, 53, 0.05), transparent 60%)",
+        }}
+      />
+
+      {/* Faint grid pattern, fading out towards the edges */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_65%_60%_at_50%_0%,black,transparent)]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
         }}
       />
 
@@ -21,12 +32,12 @@ export function Hero() {
         {/* Copy */}
         <div>
           <Reveal y={16}>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-hairline bg-surface px-4 py-2 text-[0.7rem] font-semibold tracking-[0.22em] text-muted uppercase">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-surface px-4 py-2 text-[0.7rem] font-semibold tracking-[0.22em] text-accent uppercase">
               <span className="relative inline-flex size-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 [animation-duration:2.6s]" />
                 <span className="relative inline-flex size-2 rounded-full bg-accent" />
               </span>
-              {personalInfo.title}
+              Available for work
             </p>
           </Reveal>
 
@@ -54,6 +65,7 @@ export function Hero() {
                 Explore My Projects
                 <ArrowDown className="size-4" aria-hidden="true" />
               </a>
+
               <a
                 href={personalInfo.resume.path}
                 download
@@ -76,6 +88,7 @@ export function Hero() {
               >
                 <GitHub className="size-5" aria-hidden="true" />
               </a>
+
               <a
                 href={personalInfo.linkedin.url}
                 target="_blank"
@@ -85,6 +98,7 @@ export function Hero() {
               >
                 <LinkedIn className="size-5" aria-hidden="true" />
               </a>
+
               <a
                 href="#contact"
                 aria-label="Go to the Contact section"
@@ -95,16 +109,52 @@ export function Hero() {
               </a>
             </div>
           </Reveal>
+
+          <Reveal delay={0.5}>
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t border-hairline pt-6">
+              <div className="flex flex-col">
+                <dt className="order-2 mt-1 text-[0.7rem] font-medium tracking-[0.14em] text-muted uppercase">
+                  Live projects
+                </dt>
+                <dd className="order-1 text-2xl font-bold text-foreground">
+                  3<span className="text-accent">+</span>
+                </dd>
+              </div>
+              <div className="flex flex-col">
+                <dt className="order-2 mt-1 text-[0.7rem] font-medium tracking-[0.14em] text-muted uppercase">
+                  Technologies
+                </dt>
+                <dd className="order-1 text-2xl font-bold text-foreground">
+                  15<span className="text-accent">+</span>
+                </dd>
+              </div>
+              <div className="flex flex-col">
+                <dt className="order-2 mt-1 text-[0.7rem] font-medium tracking-[0.14em] text-muted uppercase">
+                  MERN training
+                </dt>
+                <dd className="order-1 text-2xl font-bold text-foreground">
+                  8<span className="text-accent"> mo</span>
+                </dd>
+              </div>
+            </dl>
+          </Reveal>
         </div>
 
         {/* Photo */}
         <Reveal delay={0.25} y={32} className="mx-auto w-full max-w-sm lg:max-w-none">
-          <div className="group relative mx-auto max-w-[22rem] lg:max-w-[26rem]">
+          <div className="group relative mx-auto max-w-88 lg:max-w-104">
+            {/* Soft lime glow behind the photo */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-6 rounded-full bg-accent/15 blur-3xl"
+            />
+
             {/* Offset accent frame behind the photo */}
             <div
               aria-hidden="true"
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-[1.75rem] border border-accent/40 bg-surface"
             />
+
             <div className="relative overflow-hidden rounded-[1.75rem] border border-hairline bg-surface">
               <Image
                 src={personalInfo.profilePhoto.src}
@@ -118,7 +168,7 @@ export function Hero() {
             </div>
 
             {/* Small code-inspired detail */}
-            <div className="absolute -bottom-6 left-1/2 w-fit -translate-x-1/2 rounded-xl border border-hairline bg-elevated px-4 py-2.5 font-mono text-xs text-muted shadow-lg shadow-background/60 sm:left-auto sm:right-4 sm:-bottom-5 sm:translate-x-0">
+            <div className="absolute -bottom-6 left-1/2 w-fit -translate-x-1/2 rounded-xl border border-hairline bg-elevated px-4 py-2.5 font-mono text-xs text-muted shadow-lg shadow-background/60 sm:right-4 sm:-bottom-5 sm:left-auto sm:translate-x-0">
               <span className="text-accent">const</span> role ={" "}
               <span className="text-foreground">&quot;fullstack&quot;</span>;
             </div>
@@ -126,6 +176,19 @@ export function Hero() {
         </Reveal>
       </div>
 
+      {/* Scroll-down hint */}
+      <div className="relative hidden justify-center pb-8 lg:flex">
+        <a
+          href="#about"
+          aria-label="Scroll down to the About section"
+          className="flex flex-col items-center gap-2 text-muted transition-colors hover:text-accent"
+        >
+          <span className="text-[0.65rem] font-semibold tracking-[0.28em] uppercase">Scroll</span>
+          <span className="flex size-9 animate-bounce items-center justify-center rounded-full border border-hairline">
+            <ArrowDown className="size-4" aria-hidden="true" />
+          </span>
+        </a>
+      </div>
     </section>
   );
 }

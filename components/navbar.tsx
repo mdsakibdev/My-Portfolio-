@@ -37,6 +37,7 @@ function SectionLink({
       </Link>
     );
   }
+
   return (
     <a href={href} onClick={onClick} {...rest}>
       {children}
@@ -47,6 +48,7 @@ function SectionLink({
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("#home");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -59,15 +61,24 @@ export function Navbar() {
   const closeMobileMenu = () => setOpen(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0);
+    };
+
     onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Scroll-spy: highlight the section currently in view (homepage only).
   useEffect(() => {
     if (!isHomePage) return;
+
     const sections = navLinks
       .map(({ href: hash }) => document.querySelector<HTMLElement>(hash))
       .filter((section): section is HTMLElement => section !== null);
@@ -84,11 +95,12 @@ export function Navbar() {
     );
 
     sections.forEach((section) => observer.observe(section));
+
     return () => observer.disconnect();
   }, [isHomePage]);
 
   // The mobile menu closes via link onClick handlers; Escape is handled below.
-
+  //
   // The mobile menu panel lives inside the fixed <header>, so it stays put
   // even if the page scrolls behind it — no body scroll lock is needed (and
   // toggling body overflow breaks the browser's native fragment scroll in
@@ -96,22 +108,25 @@ export function Navbar() {
 
   useEffect(() => {
     if (!open) return;
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
         menuButtonRef.current?.focus();
       }
     };
+
     document.addEventListener("keydown", onKeyDown);
+
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 backdrop-blur-md transition-all duration-300 ${
         scrolled || open
-          ? "border-b border-hairline bg-background/90 backdrop-blur-md"
-          : "border-b border-transparent bg-transparent"
+          ? "border-b border-hairline bg-background/85 shadow-lg shadow-background/40"
+          : "border-b border-transparent bg-background/50"
       }`}
     >
       <nav
@@ -120,7 +135,7 @@ export function Navbar() {
       >
         <SectionLink
           href={href("#home")}
-          className="font-display text-lg font-extrabold tracking-tight"
+          className="font-display text-lg font-extrabold tracking-tight transition-opacity hover:opacity-80"
           aria-label="SAKIB.DEV — back to home"
         >
           SAKIB<span className="text-accent">.DEV</span>
@@ -130,15 +145,16 @@ export function Navbar() {
         <ul className="hidden items-center gap-1 md:flex">
           {navLinks.map(({ label, href: hash }) => {
             const isActive = isHomePage && activeHash === hash;
+
             return (
               <li key={hash}>
                 <SectionLink
                   href={href(hash)}
                   aria-current={isActive ? "true" : undefined}
-                  className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
                     isActive
-                      ? "text-foreground underline decoration-accent decoration-2 underline-offset-8"
-                      : "text-muted hover:text-foreground"
+                      ? "bg-surface text-accent"
+                      : "text-muted hover:bg-surface/60 hover:text-foreground"
                   }`}
                 >
                   {label}
@@ -182,30 +198,46 @@ export function Navbar() {
           className="mobile-menu-panel overflow-hidden border-t border-hairline bg-background/95 backdrop-blur-md md:hidden"
         >
           <ul className="container-site flex flex-col gap-1 py-4">
-              {navLinks.map(({ label, href: hash }) => (
+            {navLinks.map(({ label, href: hash }) => {
+              const isActive = isHomePage && activeHash === hash;
+
+              return (
                 <li key={hash}>
                   <SectionLink
                     href={href(hash)}
                     onClick={closeMobileMenu}
-                    className="block rounded-lg px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
+                    aria-current={isActive ? "true" : undefined}
+                    className={`block rounded-lg px-3 py-3 text-base font-medium transition-colors ${
+                      isActive
+                        ? "bg-surface text-accent"
+                        : "text-muted hover:bg-surface hover:text-foreground"
+                    }`}
                   >
                     {label}
                   </SectionLink>
                 </li>
-              ))}
-              <li>
-                <SectionLink
-                  href={href("#contact")}
-                  onClick={closeMobileMenu}
-                  className="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-accent px-4 py-3 text-base font-semibold text-background"
-                >
-                  Contact
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
-                </SectionLink>
-              </li>
-            </ul>
-          </div>
-        ) : null}
-      </header>
+              );
+            })}
+            <li>
+              <SectionLink
+                href={href("#contact")}
+                onClick={closeMobileMenu}
+                className="mt-2 flex items-center justify-center gap-1.5 rounded-full bg-accent px-4 py-3 text-base font-semibold text-background"
+              >
+                Contact
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </SectionLink>
+            </li>
+          </ul>
+        </div>
+      ) : null}
+
+      {/* Reading progress — a slim lime line that fills as the page scrolls */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-0.5 bg-accent transition-[width] duration-150"
+        style={{ width: `${progress}%` }}
+      />
+    </header>
   );
 }
