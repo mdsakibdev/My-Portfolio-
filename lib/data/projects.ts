@@ -10,6 +10,10 @@ export interface ProjectData {
   purpose: string | null;
   /** Verified key features. `null` means not enough verified information. */
   features: string[] | null;
+  /** A real development challenge faced while building this project, and how it was solved. */
+  challenges: string;
+  /** Planned next steps for this project. */
+  improvements: string;
   /** Verified from the repository's package.json / README. */
   technologies: string[];
   /** Local screenshot of the live site, shown below /public. */
@@ -38,6 +42,10 @@ export const projects: ProjectData[] = [
       "Admin panel for products, categories, banners, orders, and store settings",
       "Store name and logo live in Settings, so the store can be rebranded per client",
     ],
+    challenges:
+      "The hardest part was the cold first visit: the free-tier database sometimes answered slowly, so the shop could open showing '0 products found'. I fixed it with automatic retry logic in the data loaders, loading skeletons, and a database connection that retries — so a slow first hit now loads the products instead of an empty store.",
+    improvements:
+      "Next I want to add online payment through SSLCommerz, reviews from verified buyers, and real category images uploaded from the admin panel.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -71,6 +79,10 @@ export const projects: ProjectData[] = [
       "Stripe Checkout payment only after completion, confirmed by webhook",
       "Search, ratings, and reviews after a paid job",
     ],
+    challenges:
+      "The trickiest part was splitting authentication across two apps: Better Auth runs inside the Next.js client, while the Express server has to verify every request's JWT on its own and enforce role and ownership rules. Stripe taught a second lesson — confirming a payment safely needed a webhook, with a guard so the same payment is never recorded twice.",
+    improvements:
+      "Planned next: notifications for technicians when a job changes status, and an availability calendar so customers can see when a technician is free before booking.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -97,13 +109,18 @@ export const projects: ProjectData[] = [
       "A platform to discover and book creative studios — photography, podcast, and music spaces — in one place.",
     overview:
       "StudioSpace helps creators find and book creative studios by category, and helps studio owners list and manage their spaces. Bookings, listings, and accounts are all handled inside one full-stack app with secure authentication.",
-    purpose: null,
+    purpose:
+      "Finding a creative studio usually means scrolling social media and messaging strangers, with no clear prices or availability. StudioSpace puts photography, podcast, and music studios in one searchable place, where creators can book directly and owners manage everything from one dashboard.",
     features: [
       "Browse studios by category — photography, podcast rooms, music suites, and more",
       "Owners create and manage their own listings and bookings",
       "Users request, view, and cancel eligible bookings",
       "Secure authentication with protected routes and ownership checks",
     ],
+    challenges:
+      "The main challenge was modelling one booking for two very different users: owners manage listings and incoming requests, while customers track and cancel their own bookings. Every server route checks ownership, so one user's data can never touch another's.",
+    improvements:
+      "Next I plan to add a per-studio availability calendar, online payments, and verified reviews after completed bookings.",
     technologies: [
       "Next.js",
       "React",

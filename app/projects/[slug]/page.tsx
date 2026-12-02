@@ -9,10 +9,12 @@ import {
   CircleCheck,
   CircleAlert,
   ListChecks,
+  NotebookPen,
   Tag,
   Wrench,
 } from "lucide-react";
 import { FaGithub as GitHub } from "react-icons/fa6";
+
 import { Reveal } from "@/components/motion/reveal";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
@@ -70,6 +72,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <>
       <Navbar />
+
       <main className="pt-28 sm:pt-32">
         <article className="container-site pb-24">
           {/* Breadcrumb */}
@@ -209,7 +212,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </section>
               </Reveal>
 
-              {/* Editable sections: challenges & improvements (cannot be invented from public sources) */}
+              {/* Development notes: real challenges faced and planned improvements */}
               <Reveal>
                 <section aria-labelledby="challenges-heading" className="space-y-6">
                   <h2
@@ -219,16 +222,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     <span aria-hidden="true" className="size-2 rounded-full bg-accent" />
                     Development Notes
                   </h2>
-                  <EditablePlaceholder>
-                    <strong className="text-foreground">Development challenges: </strong>
-                    Personal note to add — describe technical challenges you faced while building
-                    this project.
-                  </EditablePlaceholder>
-                  <EditablePlaceholder>
-                    <strong className="text-foreground">Possible improvements: </strong>
-                    Personal note to add — describe features or refinements you plan for this
-                    project so it accurately communicates your roadmap.
-                  </EditablePlaceholder>
+
+                  <DevelopmentNote label="Development challenges">
+                    {project.challenges}
+                  </DevelopmentNote>
+
+                  <DevelopmentNote label="Possible improvements">
+                    {project.improvements}
+                  </DevelopmentNote>
                 </section>
               </Reveal>
             </div>
@@ -293,7 +294,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               className="group rounded-2xl border border-hairline bg-surface p-6 transition-colors hover:border-accent/50"
             >
               <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-muted uppercase">
-                <ArrowLeft className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden="true" />
+                <ArrowLeft
+                  className="size-3.5 transition-transform duration-200 group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
                 Previous project
               </span>
               <span className="mt-2 block text-lg font-semibold text-foreground">
@@ -306,7 +310,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             >
               <span className="flex items-center justify-end gap-2 text-xs font-semibold tracking-[0.18em] text-muted uppercase">
                 Next project
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
               </span>
               <span className="mt-2 block text-lg font-semibold text-foreground">
                 {next.name}
@@ -315,8 +322,25 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </nav>
         </article>
       </main>
+
       <Footer />
     </>
+  );
+}
+
+/**
+ * A development note written from the project's real history — the challenge
+ * that was actually faced (and how it was solved), or the planned next steps.
+ */
+function DevelopmentNote({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-3 rounded-2xl border border-hairline bg-surface p-5">
+      <NotebookPen className="mt-0.5 size-5 shrink-0 text-accent" aria-hidden="true" />
+      <p className="text-sm leading-relaxed text-muted sm:text-base">
+        <strong className="text-foreground">{label}: </strong>
+        {children}
+      </p>
+    </div>
   );
 }
 
