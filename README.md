@@ -35,7 +35,9 @@ My goal is to create accessible, performant, and visually appealing applications
 - 🌑 Dark interface with lime-green accents.
 - 📱 Responsive design for desktop, tablet, and mobile.
 - 🧑‍💻 Dedicated introduction and skills sections.
-- 🛠️ Selected projects with live demos and source-code links.
+- 🛠️ Services section covering full-stack, responsive, API, and database work.
+- 🎞️ Scrolling technology marquee under the hero.
+- 🛠️ Selected projects with live demos, source-code links, and detailed project pages.
 - 📩 Contact section for professional inquiries.
 - 🔗 Social links for GitHub and LinkedIn.
 - 📄 Resume access, if the resume file is configured.
@@ -63,26 +65,26 @@ My goal is to create accessible, performant, and visually appealing applications
 
 ## 🌟 Featured Projects
 
-### 1. Bangla News 24
+### 1. ShopNest
 
-A web project focused on presenting news content through a modern web interface.
+A single-vendor fashion eCommerce store for men and women in Bangladesh — 40 products in 8 categories, cart and checkout with Cash on Delivery or manual bKash, order tracking, and a full admin panel. The store name, logo, and delivery charges live in settings, so the same store can be rebranded for a new client in minutes.
 
-- **Live Demo:** [Visit Website](https://bangla-news24-two.vercel.app/)
-- **Source Code:** [GitHub Repository](https://github.com/mdsakibdev/Bangla-News-24)
+- **Live Demo:** [Visit Website](https://shopnest-client-fghr.vercel.app/)
+- **Source Code:** [GitHub Repository](https://github.com/mdsakibdev/Shopnest-Client)
 
-### 2. Bazar Dor
+### 2. FixMate
 
-A web application project built around a marketplace and product-browsing experience.
+A role-based platform for booking smart device and home appliance repairs. Customers book repairs, technicians move each job through a tracked pipeline (requested → accepted → in-progress → completed), admins approve services, and customers pay online with Stripe once the job is done.
 
-- **Live Demo:** [Visit Website](https://bazar-dor-sable.vercel.app/)
-- **Source Code:** [GitHub Repository](https://github.com/mdsakibdev/Bazar-Dor)
+- **Live Demo:** [Visit Website](https://fix-mate-client-fghr.vercel.app/)
+- **Source Code:** [GitHub Repository](https://github.com/mdsakibdev/Fix-Mate)
 
-### 3. Verdant Table
+### 3. StudioSpace
 
-A web project designed around a modern, polished user experience.
+A marketplace for booking creative studios — photography, podcast, and music recording spaces. Creators browse and book studios, owners list and manage their spaces, and admins keep the platform in order.
 
-- **Live Demo:** [Visit Website](https://verdant-table-puce.vercel.app/)
-- **Source Code:** [GitHub Repository](https://github.com/mdsakibdev/Verdant-Table)
+- **Live Demo:** [Visit Website](https://studio-spach.vercel.app/)
+- **Source Code:** [GitHub Repository](https://github.com/mdsakibdev/Studio-Space)
 
 ## 🎓 Education
 
@@ -111,13 +113,13 @@ To run this portfolio on your local machine:
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_PORTFOLIO_REPOSITORY_URL
+   git clone https://github.com/mdsakibdev/My-Portfolio-.git
    ```
 
 2. Navigate to the project directory:
 
    ```bash
-   cd YOUR_PORTFOLIO_FOLDER
+   cd My-Portfolio-
    ```
 
 3. Install dependencies using the package manager that matches your project lockfile:
