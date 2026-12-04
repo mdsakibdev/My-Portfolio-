@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import { FaGithub as GitHub, FaLinkedin as LinkedIn } from "react-icons/fa6";
 import { Reveal } from "@/components/motion/reveal";
+import { Typewriter } from "@/components/typewriter";
 import { personalInfo } from "@/lib/data/personal-info";
 
 export function Hero() {
@@ -20,7 +21,7 @@ export function Hero() {
       {/* Faint grid pattern, fading out towards the edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_65%_60%_at_50%_0%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_65%_60%_at_50%_0%,black,transparent)]"
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
@@ -50,9 +51,9 @@ export function Hero() {
 
           <Reveal delay={0.2}>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              I&rsquo;m <span className="font-medium text-foreground">Abdur Razzak Sakib</span>, a
-              Full-Stack Web Developer focused on building modern, responsive, and user-friendly
-              web applications.
+              I&rsquo;m <span className="font-medium text-foreground">Abdur Razzak Sakib</span>, a{" "}
+              <Typewriter /> focused on building modern, responsive, and user-friendly web
+              applications.
             </p>
           </Reveal>
 
@@ -142,7 +143,7 @@ export function Hero() {
 
         {/* Photo */}
         <Reveal delay={0.25} y={32} className="mx-auto w-full max-w-sm lg:max-w-none">
-          <div className="group relative mx-auto max-w-88 lg:max-w-104">
+          <div className="group relative mx-auto max-w-[22rem] lg:max-w-[26rem]">
             {/* Soft lime glow behind the photo */}
             <div
               aria-hidden="true"
