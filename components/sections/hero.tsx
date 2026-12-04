@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowDown, Download, Mail } from "lucide-react";
 import { FaGithub as GitHub, FaLinkedin as LinkedIn } from "react-icons/fa6";
 import { Reveal } from "@/components/motion/reveal";
+import { CountUp } from "@/components/count-up";
 import { Typewriter } from "@/components/typewriter";
 import { personalInfo } from "@/lib/data/personal-info";
 
@@ -118,7 +119,8 @@ export function Hero() {
                   Live projects
                 </dt>
                 <dd className="order-1 text-2xl font-bold text-foreground">
-                  3<span className="text-accent">+</span>
+                  <CountUp end={3} />
+                  <span className="text-accent">+</span>
                 </dd>
               </div>
               <div className="flex flex-col">
@@ -126,7 +128,8 @@ export function Hero() {
                   Technologies
                 </dt>
                 <dd className="order-1 text-2xl font-bold text-foreground">
-                  15<span className="text-accent">+</span>
+                  <CountUp end={15} />
+                  <span className="text-accent">+</span>
                 </dd>
               </div>
               <div className="flex flex-col">
@@ -134,7 +137,8 @@ export function Hero() {
                   MERN training
                 </dt>
                 <dd className="order-1 text-2xl font-bold text-foreground">
-                  8<span className="text-accent"> mo</span>
+                  <CountUp end={8} />
+                  <span className="text-accent"> mo</span>
                 </dd>
               </div>
             </dl>

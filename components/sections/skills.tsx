@@ -1,5 +1,7 @@
 import type { IconType } from "react-icons";
+
 import { Reveal } from "@/components/motion/reveal";
+import { StaggerLi } from "@/components/motion/stagger-li";
 import { SectionHeading } from "@/components/section-heading";
 import {
   skillCategories,
@@ -11,13 +13,18 @@ function TechnologyCard({
   name,
   Icon,
   color,
+  index,
 }: {
   name: string;
   Icon: IconType;
   color: string;
+  index: number;
 }) {
   return (
-    <li className="group flex flex-col items-center gap-3 rounded-2xl border border-hairline bg-surface px-4 py-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-elevated">
+    <StaggerLi
+      delay={index * 0.05}
+      className="group flex flex-col items-center gap-3 rounded-2xl border border-hairline bg-surface px-4 py-6 text-center transition-colors duration-300 hover:-translate-y-1 hover:border-accent/60 hover:bg-elevated"
+    >
       <span
         className="flex size-12 items-center justify-center transition-transform duration-300 group-hover:scale-110"
         aria-hidden="true"
@@ -25,7 +32,7 @@ function TechnologyCard({
         <Icon className="size-8" style={{ color }} />
       </span>
       <span className="text-sm font-medium text-foreground">{name}</span>
-    </li>
+    </StaggerLi>
   );
 }
 
@@ -47,9 +54,10 @@ function CategoryBlock({
           <h3 className="text-xl font-semibold sm:text-2xl">{label}</h3>
           <p className="text-sm text-muted">{blurb}</p>
         </div>
+
         <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7">
-          {techs.map(({ name, Icon, color }) => (
-            <TechnologyCard key={name} name={name} Icon={Icon} color={color} />
+          {techs.map(({ name, Icon, color }, techIndex) => (
+            <TechnologyCard key={name} name={name} Icon={Icon} color={color} index={techIndex} />
           ))}
         </ul>
       </div>
