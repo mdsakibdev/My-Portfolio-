@@ -49,7 +49,6 @@ function SectionLink({
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const [activeHash, setActiveHash] = useState("#home");
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -64,9 +63,6 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
-
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0);
     };
 
     onScroll();
@@ -232,13 +228,6 @@ export function Navbar() {
           </ul>
         </div>
       ) : null}
-
-      {/* Reading progress — a slim lime line that fills as the page scrolls */}
-      <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-0 h-0.5 bg-accent transition-[width] duration-150"
-        style={{ width: `${progress}%` }}
-      />
     </header>
   );
 }
