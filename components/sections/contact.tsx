@@ -1,6 +1,8 @@
 import { Mail } from "lucide-react";
 import { FaGithub as GitHub, FaLinkedin as LinkedIn, FaWhatsapp as WhatsApp } from "react-icons/fa6";
+
 import { ContactDialog } from "@/components/contact/contact-dialog";
+import { CopyButton } from "@/components/copy-button";
 import { Reveal } from "@/components/motion/reveal";
 import { personalInfo } from "@/lib/data/personal-info";
 
@@ -11,6 +13,7 @@ const channels = [
     href: `mailto:${personalInfo.email}`,
     Icon: Mail,
     note: "Best for detailed inquiries",
+    copyValue: personalInfo.email,
   },
   {
     label: "WhatsApp",
@@ -18,6 +21,7 @@ const channels = [
     href: personalInfo.whatsapp.url,
     Icon: WhatsApp,
     note: "Quick chat & questions",
+    copyValue: undefined,
   },
   {
     label: "GitHub",
@@ -25,6 +29,7 @@ const channels = [
     href: personalInfo.github.url,
     Icon: GitHub,
     note: "See my code & projects",
+    copyValue: undefined,
   },
   {
     label: "LinkedIn",
@@ -32,6 +37,7 @@ const channels = [
     href: personalInfo.linkedin.url,
     Icon: LinkedIn,
     note: "Connect with me",
+    copyValue: undefined,
   },
 ];
 
@@ -40,7 +46,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="contact-heading" className="py-24 sm:py-28">
       <div className="container-site">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] border border-hairline bg-surface p-8 sm:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-4xl border border-hairline bg-surface p-8 sm:p-12 lg:p-16">
             {/* Subtle accent wash */}
             <div
               aria-hidden="true"
@@ -56,12 +62,8 @@ export function Contact() {
                 <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
                   Contact
                 </p>
-                <h2
-                  id="contact-heading"
-                  className="text-section-heading mt-3 font-bold"
-                >
-                  Let&rsquo;s Build Something{" "}
-                  <span className="text-accent">Meaningful.</span>
+                <h2 id="contact-heading" className="text-section-heading mt-3 font-bold">
+                  Let&rsquo;s Build Something <span className="text-accent">Meaningful.</span>
                 </h2>
                 <p className="mt-4 max-w-md text-base leading-relaxed text-muted sm:text-lg">
                   Have a project idea, collaboration opportunity, or development-related question?
@@ -72,8 +74,8 @@ export function Contact() {
               </div>
 
               <ul className="grid gap-4 sm:grid-cols-2 lg:content-start">
-                {channels.map(({ label, value, href, Icon, note }) => (
-                  <li key={label}>
+                {channels.map(({ label, value, href, Icon, note, copyValue }) => (
+                  <li key={label} className="relative">
                     <a
                       href={href}
                       target={href.startsWith("mailto:") ? undefined : "_blank"}
@@ -95,6 +97,8 @@ export function Contact() {
                         {href.startsWith("mailto:") ? "Opens your email client" : "(opens in a new tab)"}
                       </span>
                     </a>
+
+                    {copyValue ? <CopyButton value={copyValue} /> : null}
                   </li>
                 ))}
               </ul>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+
+import { CustomCursor } from "@/components/custom-cursor";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import "./globals.css";
 
@@ -54,7 +56,6 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
-    description: siteDescription,
     images: ["/og.png"],
   },
 };
@@ -67,7 +68,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${jakarta.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          {children}
+          <CustomCursor />
+        </MotionProvider>
       </body>
     </html>
   );

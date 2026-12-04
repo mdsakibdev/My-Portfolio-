@@ -22,7 +22,7 @@ export function Hero() {
       {/* Faint grid pattern, fading out towards the edges */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_65%_60%_at_50%_0%,black,transparent)]"
+        className="pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_65%_60%_at_50%_0%,black,transparent)]"
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px)",
@@ -147,7 +147,7 @@ export function Hero() {
 
         {/* Photo */}
         <Reveal delay={0.25} y={32} className="mx-auto w-full max-w-sm lg:max-w-none">
-          <div className="group relative mx-auto max-w-[22rem] lg:max-w-[26rem]">
+          <div className="group relative mx-auto max-w-88 lg:max-w-104">
             {/* Soft lime glow behind the photo */}
             <div
               aria-hidden="true"
