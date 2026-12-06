@@ -3,6 +3,7 @@ import { FaGithub as GitHub, FaLinkedin as LinkedIn } from "react-icons/fa6";
 
 import { personalInfo } from "@/lib/data/personal-info";
 import CopyrightYear from "@/components/copyright-year";
+import { DotText } from "@/components/dot-text";
 
 const exploreLinks = [
   { label: "Home", href: "/#home" },
@@ -115,6 +116,9 @@ export function Footer() {
           </p>
         </div>
       </div>
+
+      {/* Giant dotted name — dots scatter away from the mouse */}
+      <DotText />
     </footer>
   );
 }
